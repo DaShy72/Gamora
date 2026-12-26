@@ -7,5 +7,5 @@ def welcome(request):
 
 
 def healthz(request):
-    """Health-check для Render / Railway / Fly (не зависит от БД и HTTPS-редиректа)."""
+    """Health-check для Render / Railway / Fly (не залежить від БД та HTTPS-редиректу)."""
     return HttpResponse('ok', content_type='text/plain; charset=utf-8')

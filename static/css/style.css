@@ -8,7 +8,7 @@
   --font-body: 'Inter', sans-serif;
 }
 
-/* Базовые стили (mobile-first) */
+/* Базові стилі (mobile-first) */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -42,7 +42,7 @@ h2,
   text-shadow: 2px 2px 0 var(--secondary);
 }
 
-/* Карточки — адаптивная ширина и отступы */
+/* Картки — адаптивна ширина та відступи */
 .card {
   background: var(--card);
   border: 4px solid var(--accent);
@@ -54,7 +54,7 @@ h2,
   width: 100%;
 }
 
-/* Кнопки — не перекрывают друг друга, адаптивный размер */
+/* Кнопки — не перекривають одна одну, адаптивний розмір */
 .btn {
   font-family: var(--font-title);
   background: var(--accent);
@@ -83,7 +83,7 @@ h2,
   box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3);
 }
 
-/* Большая кнопка на всю ширину на маленьких экранах */
+/* Велика кнопка на всю ширину на маленьких екранах */
 .btn-big {
   font-size: 1.1rem;
   padding: 16px 24px;
@@ -153,7 +153,7 @@ input[type="text"] {
   font-size: 1rem;
 }
 
-/* QR-секция */
+/* QR-секція */
 .qr-section {
   text-align: center;
   margin: 20px 0;
@@ -182,7 +182,7 @@ input[type="text"] {
   opacity: 0.8;
 }
 
-/* Список игроков */
+/* Список гравців */
 .players-list {
   margin-top: 16px;
   display: flex;
@@ -231,7 +231,7 @@ input[type="text"] {
   font-size: 0.9rem;
 }
 
-/* Блок управления — кнопки не перекрывают друг друга */
+/* Блок керування — кнопки не перекривають одна одну */
 .controls {
   margin-top: 20px;
   display: flex;
@@ -241,7 +241,7 @@ input[type="text"] {
   max-width: 400px;
 }
 
-/* Гоночный экран */
+/* Гоночний екран */
 .race-container {
   width: 100%;
   max-width: 1000px;
@@ -315,7 +315,7 @@ input[type="text"] {
   font-size: 1rem;
 }
 
-/* Микрофон / визуализатор */
+/* Мікрофон / візуалізатор */
 .mic-box {
   margin: 16px 0;
   text-align: center;
@@ -346,11 +346,11 @@ input[type="text"] {
 }
 
 /* =========================
-   АДАПТИВНОСТЬ
+   АДАПТИВНІСТЬ
    ========================= */
 
-/* Маленькие экраны (телефоны до 480px) — базовые стили уже適用,
-   но уточняем некоторые моменты */
+/* Маленькі екрани (телефони до 480px) — базові стилі вже застосовані,
+   але уточнюємо деякі моменти */
 @media (max-width: 480px) {
   html {
     font-size: 14px;
@@ -465,7 +465,7 @@ input[type="text"] {
   }
 }
 
-/* Средние экраны (планшеты 481px – 1024px) */
+/* Середні екрани (планшети 481px – 1024px) */
 @media (min-width: 481px) and (max-width: 1024px) {
   html {
     font-size: 15px;
@@ -558,7 +558,7 @@ input[type="text"] {
   }
 }
 
-/* Большие экраны (десктоп от 1025px) */
+/* Великі екрани (десктоп від 1025px) */
 @media (min-width: 1025px) {
   body {
     padding: 40px 20px;
@@ -648,7 +648,7 @@ input[type="text"] {
   }
 }
 
-/* Ориентация ландшафт на телефонах */
+/* Орієнтація ландшафт на телефонах */
 @media (max-width: 768px) and (orientation: landscape) {
   body {
     padding: 12px;
@@ -1103,7 +1103,7 @@ input[type="text"] {
   margin: 0;
 }
 
-/* Сетка карточек — адаптивная, для сотен игр */
+/* Сітка карток — адаптивна, для сотень ігор */
 .games-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -1114,7 +1114,7 @@ input[type="text"] {
   margin: 0 auto;
 }
 
-/* Карточка игры — только информация об игре */
+/* Картка гри — лише інформація про гру */
 .game-card {
   background: var(--card);
   border: 4px solid var(--accent);
@@ -1159,7 +1159,7 @@ input[type="text"] {
   margin-top: auto;
 }
 
-/* Пустое состояние */
+/* Порожній стан */
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
@@ -1168,7 +1168,7 @@ input[type="text"] {
   opacity: 0.7;
 }
 
-/* Кнопка назад на странице игр */
+/* Кнопка «Назад» на сторінці ігор */
 .btn-small {
   padding: 8px 16px;
   font-size: 0.85rem;
@@ -1176,7 +1176,7 @@ input[type="text"] {
   align-self: flex-start;
 }
 
-/* Подвал страницы игр */
+/* Підвал сторінки ігор */
 .page-footer {
   width: 100%;
   max-width: 1000px;
@@ -1185,7 +1185,7 @@ input[type="text"] {
   text-align: center;
 }
 
-/* Адаптив для экрана игр */
+/* Адаптив для екрана ігор */
 @media (max-width: 480px) {
   .page-title {
     font-size: 1.6rem;

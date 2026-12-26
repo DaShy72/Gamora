@@ -18,7 +18,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('code', models.CharField(default=rage.models.generate_room_code, max_length=8, unique=True)),
-                ('status', models.CharField(choices=[('waiting', 'Ожидание'), ('active', 'Идёт игра'), ('finished', 'Завершена')], default='waiting', max_length=10)),
+                ('status', models.CharField(choices=[('waiting', 'Очікування'), ('active', 'Гра триває'), ('finished', 'Гра завершена')], default='waiting', max_length=10)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
             ],
         ),

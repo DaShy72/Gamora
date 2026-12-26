@@ -3,8 +3,8 @@ from django.db.backends.signals import connection_created
 
 
 def _configure_sqlite(sender, connection, **kwargs):
-    """WAL + busy_timeout: чтобы чтения и записи не блокировали друг друга
-    при одновременных опросах и обновлениях громкости от игроков."""
+    """WAL + busy_timeout: щоб читання й записи не блокували одне одного
+    під час одночасних опитувань і оновлень гучності від гравців."""
     if connection.vendor != 'sqlite':
         return
     try:

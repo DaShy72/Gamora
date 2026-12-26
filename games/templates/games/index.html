@@ -1,15 +1,15 @@
 ﻿{% load static %}
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gamora | Игры</title>
+    <title>Gamora | Ігри</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
-    <!-- Общая информация страницы -->
+    <!-- Загальна інформація сторінки -->
     <header class="page-header">
         <div class="header-content">
             <h1 class="pixel-title page-title">ІГРИ</h1>
@@ -17,25 +17,25 @@
         </div>
     </header>
 
-    <!-- Сетка карточек игр -->
+    <!-- Сітка карток ігор -->
     <main class="games-grid">
         {% for game in games %}
         <article class="game-card">
             <div class="game-card-inner">
                 <h2 class="game-title">{{ game.name }}</h2>
                 <p class="game-description">{{ game.description }}</p>
-                <a href="{% url 'rage:create' %}" class="btn btn-game">PLAY</a>
+                <a href="{% url 'rage:create' %}" class="btn btn-game">ГРАТИ</a>
             </div>
         </article>
         {% empty %}
         <div class="empty-state">
-            <p>None</p>
+            <p>Немає ігор</p>
         </div>
         {% endfor %}
     </main>
 
     <footer class="page-footer">
-        <a href="{% url 'welcome' %}" class="btn btn-back">Back</a>
+        <a href="{% url 'welcome' %}" class="btn btn-back">Назад</a>
     </footer>
 </body>
 </html>

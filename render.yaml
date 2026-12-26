@@ -13,7 +13,7 @@ services:
         value: "False"
       - key: DATA_DIR
         value: /app/data
-    # Для сохранения SQLite между деплоями нужен платный план и диск:
+    # Для збереження SQLite між деплоями потрібен платний план і диск:
     # disk:
     #   name: gamora-data
     #   mountPath: /app/data

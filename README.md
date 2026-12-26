@@ -1,22 +1,22 @@
-# Gamora — аркадный сервис для компаний
+# Gamora — аркадний сервіс для компаній
 
-Django-приложение с игрой **RAGE**: ведущий создаёт комнату, сканирует QR и получает админ-панель, игроки подключаются по QR с телефонов, выбирают имя и аватар, кричат в микрофон, а на экране гонки идёт таймер и определяется победитель.
+Django-застосунок із грою **RAGE**: ведучий створює кімнату, сканує QR і отримує адмін-панель на телефоні, гравці приєднуються за QR, обирають ім'я та аватар, кричать у мікрофон, а на екрані гонки йде таймер і визначається переможець.
 
-## Что уже подготовлено для деплоя
+## Що вже підготовлено до деплою
 
-- Прод-настройки через переменные окружения (`DEBUG`, `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_DIR`).
-- Django 5.2 LTS + `Dockerfile` на `python:3.12-slim` + Gunicorn + WhiteNoise (статика раздаётся без Nginx).
-- `render.yaml` (Blueprint для Render) и `railway.json` (Railway), инструкции для Fly.io ниже.
-- Динамическая генерация QR-кодов (PNG на лету, файлы на диск не пишутся — работает на PaaS с эфемерной ФС).
-- Автоматическое определение HTTPS за прокси PaaS (`X-Forwarded-Proto`), secure-cookies, HSTS и редирект на HTTPS в продакшене.
-- Health-check `/healthz/` (не зависит от БД и HTTPS-редиректа) для Render/Railway/Fly.
-- SQLite с настраиваемой папкой `DATA_DIR`, режим WAL и `busy_timeout` для одновременных запросов.
-- Уровни громкости принимаются только от сессии того игрока, который их отправил.
-- `.gitignore` и отдельный git-репозиторий внутри папки проекта.
+- Прод-налаштування через змінні оточення (`DEBUG`, `SECRET_KEY`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `DATA_DIR`).
+- Django 5.2 LTS + `Dockerfile` на `python:3.12-slim` + Gunicorn + WhiteNoise (статика роздається без Nginx).
+- `render.yaml` (Blueprint для Render) і `railway.json` (Railway), інструкції для Fly.io нижче.
+- Динамічна генерація QR-кодів (PNG на льоту, файли на диск не пишуться — працює на PaaS з ефемерною ФС).
+- Автоматичне визначення HTTPS за проксі PaaS (`X-Forwarded-Proto`), secure-cookies, HSTS і редирект на HTTPS у продакшені.
+- Health-check `/healthz/` (не залежить від БД та HTTPS-редиректу) для Render/Railway/Fly.
+- SQLite із налаштовуваною папкою `DATA_DIR`, режим WAL і `busy_timeout` для одночасних запитів.
+- Рівні гучності приймаються лише від сесії того гравця, який їх надіслав.
+- `.gitignore` і окремий git-репозиторій у папці проєкту.
 
-## Локальный запуск
+## Локальний запуск
 
-В проекте уже есть локальный `.env` (в git не попадает):
+У проєкті вже є локальний `.env` (у git не потрапляє):
 
 ```env
 DEBUG=True
@@ -29,40 +29,40 @@ cd C:\Users\shyfe\PycharmProjects\Gamora
 py manage.py runserver 0.0.0.0:8000
 ```
 
-Для теста с телефона в той же Wi-Fi сети открывай на компьютере `http://127.0.0.1:8000/` — QR-коды автоматически подставят локальный IP компьютера. Помни: микрофон на телефоне по `http://<LAN-IP>` браузер блокирует (нужен HTTPS или флаг Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`).
+Для тесту з телефона в тій самій Wi-Fi мережі відкривай на комп'ютері `http://127.0.0.1:8000/` — QR-коди автоматично підставлять локальний IP комп'ютера. Пам'ятай: мікрофон на телефоні за `http://<LAN-IP>` браузер блокує (потрібен HTTPS або прапорець Chrome `chrome://flags/#unsafely-treat-insecure-origin-as-secure`).
 
-## Деплой на Render (рекомендуется, проще всего)
+## Деплой на Render (рекомендовано, найпростіше)
 
-1. Загрузи репозиторий на GitHub.
-2. В Render: **New + → Blueprint** → выбери репозиторий. Render сам прочитает `render.yaml`.
-   - Если имя `gamora` занято на `onrender.com`, поменяй `name: gamora` в `render.yaml` на уникальное, например `gamora-твой-ник`.
-3. Нажми **Apply**. Render соберёт Docker-образ и выдаст HTTPS-адрес вида `https://gamora-xxx.onrender.com`.
-4. Открывай этот HTTPS-адрес на компьютере и телефоне — микрофон на телефоне заработает, так как браузер видит защищённое соединение.
+1. Завантаж репозиторій на GitHub.
+2. У Render: **New + → Blueprint** → обери репозиторій. Render сам прочитає `render.yaml`.
+   - Якщо ім'я `gamora` зайняте на `onrender.com`, зміни `name: gamora` у `render.yaml` на унікальне, наприклад `gamora-твій-нік`.
+3. Натисни **Apply**. Render збере Docker-образ і видасть HTTPS-адресу виду `https://gamora-xxx.onrender.com`.
+4. Відкривай цю HTTPS-адресу на комп'ютері й телефоні — мікрофон на телефоні запрацює, бо браузер бачить захищене з'єднання.
 
-Что делает `render.yaml`: генерирует `SECRET_KEY`, ставит `DEBUG=False`, `DATA_DIR=/app/data` и health-check `/healthz/`.
+Що робить `render.yaml`: генерує `SECRET_KEY`, встановлює `DEBUG=False`, `DATA_DIR=/app/data` і health-check `/healthz/`.
 
-**Важно про SQLite на Render Free:** бесплатный инстанс засыпает после простоя и пересоздаёт файловую систему при каждом деплое/пробуждении — комнаты и игроки обнуляются. Для игры это обычно не критично (комнаты временные). Если нужно хранить данные между деплоями — перейди на платный план `starter` и раскомментируй `disk` в `render.yaml` (тогда `DATA_DIR=/app/data` уже настроен).
+**Важливо про SQLite на Render Free:** безкоштовний інстанс засинає після простою й перестворює файлову систему при кожному деплої/пробудженні — кімнати та гравці обнуляються. Для гри це зазвичай не критично (кімнати тимчасові). Якщо потрібно зберігати дані між деплоями — перейди на платний план `starter` і розкоментуй `disk` у `render.yaml` (тоді `DATA_DIR=/app/data` вже налаштовано).
 
 ## Деплой на Railway
 
-1. **New Project → Deploy from GitHub repo** — Railway возьмёт `Dockerfile` и health-check `/healthz/` из `railway.json`.
-2. В **Variables** добавь:
-   - `SECRET_KEY` — длинная случайная строка;
+1. **New Project → Deploy from GitHub repo** — Railway візьме `Dockerfile` і health-check `/healthz/` із `railway.json`.
+2. У **Variables** додай:
+   - `SECRET_KEY` — довгий випадковий рядок;
    - `DEBUG=False`;
    - `DATA_DIR=/app/data`.
-3. В **Settings → Networking → Generate Domain** — получишь HTTPS-домен `https://<name>.up.railway.app`.
-4. Опционально: добавь **Volume**, смонтируй в `/app/data` (держи 1 реплику — SQLite не любит несколько инстансов).
+3. У **Settings → Networking → Generate Domain** — отримаєш HTTPS-домен `https://<name>.up.railway.app`.
+4. Опційно: додай **Volume**, змонтуй у `/app/data` (тримай 1 репліку — SQLite не любить кілька інстансів).
 
 ## Деплой на Fly.io
 
 ```powershell
-fly launch            # выбери уникальное имя, internal port 8000, не создавай Postgres
-fly volumes create gamora_data --size 1 --region fra   # опционально, для сохранения SQLite
-fly secrets set SECRET_KEY="длинная-случайная-строка"
+fly launch            # обери унікальне ім'я, internal port 8000, не створюй Postgres
+fly volumes create gamora_data --size 1 --region fra   # опційно, для збереження SQLite
+fly secrets set SECRET_KEY="довгий-випадковий-рядок"
 fly deploy
 ```
 
-Пример `fly.toml`:
+Приклад `fly.toml`:
 
 ```toml
 app = "your-app-name"
@@ -94,52 +94,52 @@ primary_region = "fra"
   destination = "/app/data"
 ```
 
-HTTPS-адрес будет `https://<app-name>.fly.dev`. Для SQLite держи один инстанс (`fly scale count 1`).
+HTTPS-адреса буде `https://<app-name>.fly.dev`. Для SQLite тримай один інстанс (`fly scale count 1`).
 
-## Переменные окружения
+## Змінні оточення
 
-| Переменная | Обязательна | Описание |
+| Змінна | Обов'язкова | Опис |
 |---|---|---|
-| `SECRET_KEY` | Да (при `DEBUG=False`) | Секретный ключ Django. На Render генерируется сам, на Railway/Fly задай вручную. |
-| `DEBUG` | Нет | `False` в продакшене. |
-| `ALLOWED_HOSTS` | Нет | Через запятую. Домены Render/Railway/Fly добавляются автоматически. Свой домен — допиши сюда. |
-| `CSRF_TRUSTED_ORIGINS` | Нет | Через запятую, с `https://`. Нужно только для своего домена. |
-| `DATA_DIR` | Нет | Папка для `db.sqlite3` и `media` (по умолчанию папка проекта). В Docker `DATA_DIR=/app/data`. |
-| `SECURE_SSL_REDIRECT` | Нет | По умолчанию `True` при `DEBUG=False`. |
+| `SECRET_KEY` | Так (при `DEBUG=False`) | Секретний ключ Django. На Render генерується сам, на Railway/Fly задай вручну. |
+| `DEBUG` | Ні | `False` у продакшені. |
+| `ALLOWED_HOSTS` | Ні | Через кому. Домени Render/Railway/Fly додаються автоматично. Власний домен — допиши сюди. |
+| `CSRF_TRUSTED_ORIGINS` | Ні | Через кому, з `https://`. Потрібно лише для власного домену. |
+| `DATA_DIR` | Ні | Папка для `db.sqlite3` і `media` (за замовчуванням папка проєкту). У Docker `DATA_DIR=/app/data`. |
+| `SECURE_SSL_REDIRECT` | Ні | За замовчуванням `True` при `DEBUG=False`. |
 
-Сгенерировать `SECRET_KEY`:
+Згенерувати `SECRET_KEY`:
 
 ```powershell
 py -c "import secrets; print(secrets.token_urlsafe(50))"
 ```
 
-## Как работает HTTPS и микрофон
+## Як працює HTTPS і мікрофон
 
-PaaS-платформы сами выдают домен и TLS-сертификат Let's Encrypt. Приложение доверяет заголовку `X-Forwarded-Proto` от прокси, поэтому:
-- `request.scheme` = `https`, QR-коды в продакшене кодируют `https://...`;
-- CSRF-формы работают;
-- cookies помечаются `Secure`;
-- HTTP автоматически редиректится на HTTPS.
+PaaS-платформи самі видають домен і TLS-сертифікат Let's Encrypt. Застосунок довіряє заголовку `X-Forwarded-Proto` від проксі, тому:
+- `request.scheme` = `https`, QR-коди в продакшені кодують `https://...`;
+- CSRF-форми працюють;
+- cookies позначаються `Secure`;
+- HTTP автоматично редиректиться на HTTPS.
 
-Благодаря этому `getUserMedia` (микрофон) на телефоне работает без дополнительных настроек.
+Завдяки цьому `getUserMedia` (мікрофон) на телефоні працює без додаткових налаштувань.
 
-## Git и GitHub
+## Git і GitHub
 
-Репозиторий уже инициализирован внутри `C:\Users\shyfe\PycharmProjects\Gamora` (ветка `main`), изменения закоммичены. Осталось подключить GitHub:
+Репозиторій уже ініціалізовано всередині `C:\Users\shyfe\PycharmProjects\Gamora` (гілка `main`), зміни закомічено. Залишилось підключити GitHub:
 
 ```powershell
 cd C:\Users\shyfe\PycharmProjects\Gamora
-git remote add origin https://github.com/<твой-ник>/<репозиторий>.git
+git remote add origin https://github.com/<твій-нік>/<репозиторій>.git
 git branch -M main
 git push -u origin main
 ```
 
-В репозиторий не попадают: `.env`, `db.sqlite3`, `media/`, `staticfiles/`, `.venv/`, `__pycache__/`.
+До репозиторію не потрапляють: `.env`, `db.sqlite3`, `media/`, `staticfiles/`, `.venv/`, `__pycache__/`.
 
-## Структура деплой-файлов
+## Структура деплой-файлів
 
-- `Dockerfile` — сборка образа, `collectstatic`, миграции и запуск Gunicorn.
+- `Dockerfile` — збірка образу, `collectstatic`, міграції та запуск Gunicorn.
 - `render.yaml` — Blueprint для Render.
-- `railway.json` — конфиг Railway (Dockerfile + health-check).
-- `.dockerignore`, `.gitignore`, `.env.example` — служебные файлы.
-- `gamora/settings.py` — прод-настройки, читает переменные окружения и локальный `.env`.
+- `railway.json` — конфіг Railway (Dockerfile + health-check).
+- `.dockerignore`, `.gitignore`, `.env.example` — службові файли.
+- `gamora/settings.py` — прод-налаштування, читає змінні оточення й локальний `.env`.

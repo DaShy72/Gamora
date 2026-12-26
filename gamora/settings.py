@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 def _load_dotenv(path):
-    """Простой загрузчик .env без внешних зависимостей (только для локальной разработки)."""
+    """Простий завантажувач .env без зовнішніх залежностей (лише для локальної розробки)."""
     if not path.exists():
         return
     try:
@@ -50,7 +50,7 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = _env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 if '*' not in ALLOWED_HOSTS:
-    # Автоматически разрешаем домены популярных PaaS-платформ и их health-check.
+    # Автоматично дозволяємо домени популярних PaaS-платформ та їхній health-check.
     for domain in ('.onrender.com', '.up.railway.app', '.fly.dev', 'healthcheck.railway.app'):
         if domain not in ALLOWED_HOSTS:
             ALLOWED_HOSTS.append(domain)
@@ -121,7 +121,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'gamora.wsgi.application'
 
-# SQLite. На PaaS с постоянным диском задайте DATA_DIR (например, /app/data).
+# SQLite. На PaaS із постійним диском задайте DATA_DIR (наприклад, /app/data).
 DATA_DIR = Path(os.environ.get('DATA_DIR', str(BASE_DIR)))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -172,11 +172,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/admin/login/'
 
-# --- HTTPS / прокси PaaS ---
-# Render/Railway/Fly терминируют HTTPS на своём прокси и передают X-Forwarded-Proto.
+# --- HTTPS / проксі PaaS ---
+# Render/Railway/Fly термінують HTTPS на своєму проксі й передають X-Forwarded-Proto.
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_SSL_REDIRECT = _env_bool('SECURE_SSL_REDIRECT', not DEBUG)
-# Health-check платформ не должен редиректиться на HTTPS (он ходит по внутреннему HTTP).
+# Health-check платформ не повинен редиректитися на HTTPS (він ходить внутрішнім HTTP).
 SECURE_REDIRECT_EXEMPT = [r'^healthz/?$']
 
 SESSION_COOKIE_SECURE = not DEBUG

@@ -7,7 +7,7 @@ __pycache__/
 venv/
 env/
 
-# Django / локальные данные
+# Django / локальні дані
 .env
 db.sqlite3
 db.sqlite3-journal

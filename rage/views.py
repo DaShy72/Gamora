@@ -271,7 +271,7 @@ def update_level(request):
         peak = max(0, min(100, int(data.get('peak', level))))
 
         room = player.room
-        # Обновлять громкость может только этот игрок (по своей сессии).
+        # Оновлювати гучність може лише цей гравець (за своєю сесією).
         if request.session.get(f'rage_player_{room.code}') != player.id:
             return JsonResponse({'status': 'error', 'message': 'forbidden'}, status=403)
 
@@ -332,7 +332,7 @@ def start_round(request, code):
 
 
 def finish_round(request, code, round_id):
-    """Ручное завершение раунда ведущим (старая страница результатов)."""
+    """Ручне завершення раунду ведучим (стара сторінка результатів)."""
     room = get_object_or_404(Room, code=code)
     if not _host_authorized(request, room, request.GET.get('key')):
         return render(request, 'rage/denied.html', {'room': room}, status=403)
