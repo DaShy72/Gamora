@@ -50,8 +50,8 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = _env_list('ALLOWED_HOSTS', 'localhost,127.0.0.1')
 if '*' not in ALLOWED_HOSTS:
-    # Автоматически разрешаем домены популярных PaaS-платформ.
-    for domain in ('.onrender.com', '.up.railway.app', '.fly.dev'):
+    # Автоматически разрешаем домены популярных PaaS-платформ и их health-check.
+    for domain in ('.onrender.com', '.up.railway.app', '.fly.dev', 'healthcheck.railway.app'):
         if domain not in ALLOWED_HOSTS:
             ALLOWED_HOSTS.append(domain)
     for env_name in ('RENDER_EXTERNAL_HOSTNAME', 'RAILWAY_PUBLIC_DOMAIN', 'RAILWAY_PRIVATE_DOMAIN'):
@@ -137,8 +137,8 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = []
 
-LANGUAGE_CODE = 'ru-ru'
-TIME_ZONE = 'Europe/Moscow'
+LANGUAGE_CODE = 'uk'
+TIME_ZONE = 'Europe/Kyiv'
 USE_I18N = True
 USE_TZ = True
 
@@ -176,6 +176,8 @@ LOGIN_URL = '/admin/login/'
 # Render/Railway/Fly терминируют HTTPS на своём прокси и передают X-Forwarded-Proto.
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_SSL_REDIRECT = _env_bool('SECURE_SSL_REDIRECT', not DEBUG)
+# Health-check платформ не должен редиректиться на HTTPS (он ходит по внутреннему HTTP).
+SECURE_REDIRECT_EXEMPT = [r'^healthz/?$']
 
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG

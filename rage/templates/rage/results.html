@@ -22,8 +22,8 @@
         <p class="empty">Немає даних</p>
         {% endif %}
         <div class="create-actions">
-            <a href="{% url 'rage:race' room.code %}" class="btn btn-race">Гоночний екран</a>
-            <a href="{% url 'rage:lobby' room.code %}" class="btn btn-back">Лобі кімнати</a>
+            <a href="{% url 'rage:race' room.code %}?key={{ host_key }}" class="btn btn-race">Гоночний екран</a>
+            <a href="{% url 'rage:lobby' room.code %}?key={{ host_key }}" class="btn btn-back">Лобі кімнати</a>
         </div>
     </div>
 </body>

@@ -1,5 +1,11 @@
-﻿from django.shortcuts import render
+﻿from django.http import HttpResponse
+from django.shortcuts import render
 
 
 def welcome(request):
     return render(request, 'core/welcome.html')
+
+
+def healthz(request):
+    """Health-check для Render / Railway / Fly (не зависит от БД и HTTPS-редиректа)."""
+    return HttpResponse('ok', content_type='text/plain; charset=utf-8')

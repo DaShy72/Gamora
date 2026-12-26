@@ -271,6 +271,10 @@ def update_level(request):
         peak = max(0, min(100, int(data.get('peak', level))))
 
         room = player.room
+        # Обновлять громкость может только этот игрок (по своей сессии).
+        if request.session.get(f'rage_player_{room.code}') != player.id:
+            return JsonResponse({'status': 'error', 'message': 'forbidden'}, status=403)
+
         _finalize_if_needed(room)
         room.refresh_from_db()
 
@@ -280,8 +284,8 @@ def update_level(request):
             player.peak_level = peak
         player.save(update_fields=['current_level', 'peak_level', 'is_mic_alive', 'last_seen'])
         return JsonResponse({'status': 'ok'})
-    except Exception as exc:
-        return JsonResponse({'status': 'error', 'message': str(exc)}, status=400)
+    except Exception:
+        return JsonResponse({'status': 'error'}, status=400)
 
 
 def get_levels(request, code):
@@ -328,17 +332,22 @@ def start_round(request, code):
 
 
 def finish_round(request, code, round_id):
+    """Ручное завершение раунда ведущим (старая страница результатов)."""
     room = get_object_or_404(Room, code=code)
+    if not _host_authorized(request, room, request.GET.get('key')):
+        return render(request, 'rage/denied.html', {'room': room}, status=403)
     round_obj = get_object_or_404(Round, id=round_id, room=room)
-    if round_obj.ended_at is None:
+    latest = room.rounds.order_by('-started_at').first()
+    if latest and latest.id == round_obj.id and room.status == Room.STATUS_ACTIVE and round_obj.ended_at is None:
         winner = room.players.order_by('-peak_level', 'joined_at').first()
         round_obj.winner = winner
         round_obj.ended_at = timezone.now()
         round_obj.save(update_fields=['winner', 'ended_at'])
-    room.status = Room.STATUS_FINISHED
-    room.save(update_fields=['status'])
+        room.status = Room.STATUS_FINISHED
+        room.save(update_fields=['status'])
     return render(request, 'rage/results.html', {
         'room': room,
         'round': round_obj,
         'winner': round_obj.winner,
+        'host_key': room.host_token,
     })

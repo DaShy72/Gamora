@@ -160,7 +160,7 @@
       micBtn.classList.add('btn-mic-active');
       updateMicStatus();
       if (!micTimer) {
-        micTimer = setInterval(measureTick, 200);
+        micTimer = setInterval(measureTick, 300);
       }
     });
   }
