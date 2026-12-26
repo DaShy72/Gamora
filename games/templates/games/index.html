@@ -1,0 +1,41 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamora | Игры</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Общая информация страницы -->
+    <header class="page-header">
+        <div class="header-content">
+            <h1 class="pixel-title page-title">ІГРИ</h1>
+            <p class="page-subtitle">Оберіть гру</p>
+        </div>
+    </header>
+
+    <!-- Сетка карточек игр -->
+    <main class="games-grid">
+        {% for game in games %}
+        <article class="game-card">
+            <div class="game-card-inner">
+                <h2 class="game-title">{{ game.name }}</h2>
+                <p class="game-description">{{ game.description }}</p>
+                <a href="{% url 'rage:create' %}" class="btn btn-game">PLAY</a>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state">
+            <p>None</p>
+        </div>
+        {% endfor %}
+    </main>
+
+    <footer class="page-footer">
+        <a href="{% url 'welcome' %}" class="btn btn-back">Back</a>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+﻿{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamora | Приветствие</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="card welcome-card">
+        <h1 class="pixel-title">GAMORA</h1>
+        <p class="lead">Аркадний сервіс для компаній</p>
+        <a href="{% url 'games:index' %}" class="btn btn-big">До ігор</a>
+    </div>
+</body>
+</html>

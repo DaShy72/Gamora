@@ -1,0 +1,51 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamora | RAGE — Гонка</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'rage/js/race.js' %}" defer></script>
+</head>
+<body data-room-code="{{ room.code }}"
+      data-is-host="{% if is_host %}1{% else %}0{% endif %}"
+      data-host-key="{{ host_key }}"
+      data-state-url="{% url 'rage:api_levels' room.code %}"
+      data-start-url="{% url 'rage:api_start_round' room.code %}"
+      data-lobby-url="{% url 'rage:lobby' room.code %}{% if host_key %}?key={{ host_key }}{% endif %}">
+    <div class="race-container">
+        <div class="race-topbar">
+            <h1 class="pixel-title race-title">RAGE</h1>
+            <div class="race-room-code">Кімната <span class="code-inline">{{ room.code }}</span></div>
+            {% if is_host %}
+            <div class="race-controls">
+                <a href="{% url 'rage:lobby' room.code %}?key={{ host_key }}" class="btn btn-small btn-outline race-btn">QR / Лобі</a>
+                <button id="start-round" class="btn btn-small btn-start race-btn" type="button">Почати гру</button>
+            </div>
+            {% endif %}
+        </div>
+
+        <div id="timer" class="timer">ОЧІКУВАННЯ СТАРТУ</div>
+        <div id="racers" class="racers"></div>
+        <p id="race-empty" class="empty race-empty">Очікуємо гравців...</p>
+    </div>
+
+    <div id="winner-overlay" class="winner-overlay" hidden>
+        <div class="winner-card">
+            <div class="winner-crown">🏆</div>
+            <h2 class="winner-title">ПЕРЕМОЖЕЦЬ</h2>
+            <div class="winner-avatar" id="winner-avatar">🐱</div>
+            <div class="winner-name" id="winner-name"></div>
+            <div class="winner-level" id="winner-level"></div>
+            <div class="winner-actions">
+                {% if is_host %}
+                <button id="start-round-overlay" class="btn btn-start" type="button">Грати ще раз</button>
+                <a href="{% url 'rage:lobby' room.code %}?key={{ host_key }}" class="btn btn-back">QR / Лобі</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

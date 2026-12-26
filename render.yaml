@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: gamora
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    autoDeploy: true
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: DATA_DIR
+        value: /app/data
+    # Для сохранения SQLite между деплоями нужен платный план и диск:
+    # disk:
+    #   name: gamora-data
+    #   mountPath: /app/data
+    #   sizeGB: 1

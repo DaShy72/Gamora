@@ -1,0 +1,57 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamora | RAGE — Ведучий</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'rage/js/host.js' %}" defer></script>
+</head>
+<body data-room-code="{{ room.code }}"
+      data-host-key="{{ host_key }}"
+      data-state-url="{% url 'rage:api_levels' room.code %}"
+      data-start-url="{% url 'rage:api_start_round' room.code %}"
+      data-race-url="{% url 'rage:race' room.code %}?key={{ host_key }}">
+    <div class="card host-card">
+        <header class="create-header">
+            <div class="admin-badge">АДМІНІСТРАТОР</div>
+            <h1 class="pixel-title">ВЕДУЧИЙ</h1>
+            <p class="create-subtitle">Кімната <span class="code-inline">{{ room.code }}</span></p>
+        </header>
+
+        <div class="host-status-bar">
+            <span class="status-pill status-{{ room.status }}" id="host-status">Очікування</span>
+            <span class="players-count" id="host-count">Гравців: 0</span>
+        </div>
+
+        <div id="host-winner" class="winner-banner" hidden></div>
+
+        <div class="host-main-actions">
+            <button id="start-round" class="btn btn-start" type="button">Почати гру</button>
+            <a href="{% url 'rage:race' room.code %}?key={{ host_key }}" class="btn btn-race">Гоночний екран</a>
+        </div>
+
+        <section class="host-qr-section">
+            <h2 class="section-title">QR для гравців</h2>
+            <img src="{{ qr_player_url }}" alt="QR для гравців" class="qr-img qr-img-compact">
+            <p class="qr-hint">Покажіть цей QR гравцям, щоб вони приєдналися</p>
+        </section>
+
+        <h2 class="section-title">Гравці</h2>
+        <div id="players-list" class="players-list host-players">
+            {% for player in players %}
+            <div class="player-row">
+                <span class="player-avatar">{{ player.avatar }}</span>
+                <span class="player-name">{{ player.name }}</span>
+                <span class="level">{{ player.peak_level }}</span>
+                <span class="mic-status">Мікрофон: {% if player.is_mic_alive %}активний{% else %}неактивний{% endif %}</span>
+            </div>
+            {% empty %}
+            <p class="empty">Ще ніхто не приєднався</p>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

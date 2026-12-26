@@ -1,0 +1,51 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamora | RAGE — Створити гру</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="card create-card">
+        <header class="create-header">
+            <h1 class="pixel-title">RAGE</h1>
+            <p class="create-subtitle">Перевірка гучності: хто голосніше</p>
+        </header>
+
+        <section class="create-intro">
+            <h2 class="section-title">Створити сесію</h2>
+            <p class="create-desc">
+                Ви — ведучий. Створіть ігрову кімнату, і на екрані з'являться два QR-коди:
+                один для ведучого (адмін-панель на телефоні), другий — для гравців.
+                Кожна кімната має свій унікальний код, тому компанії не перетинаються.
+            </p>
+            <div class="create-steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <span class="step-text">Натисніть «Створити кімнату»</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <span class="step-text">Ведучий сканує свій QR і отримує адмін-панель</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <span class="step-text">Гравці сканують свій QR, обирають ім'я та аватар</span>
+                </div>
+            </div>
+        </section>
+
+        <form method="post" class="create-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-create-big">Створити кімнату</button>
+        </form>
+
+        <footer class="create-footer">
+            <a href="{% url 'games:index' %}" class="btn btn-back">До списку ігор</a>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+﻿{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamora | RAGE — Приєднатися</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'rage/js/join.js' %}" defer></script>
+</head>
+<body data-room-code="{{ room.code }}"
+      data-player-id="{{ player.id|default:'' }}"
+      data-state-url="{% url 'rage:api_levels' room.code %}"
+      data-level-url="{% url 'rage:api_level' %}">
+    <div class="card join-card">
+        <header class="create-header">
+            <h1 class="pixel-title">RAGE</h1>
+            <p class="create-subtitle">Кімната <span class="code-inline">{{ room.code }}</span></p>
+        </header>
+
+        {% if not joined %}
+        <form method="post" class="join-form">
+            {% csrf_token %}
+            <label class="field-label" for="name">Ваше ім'я</label>
+            <input type="text" id="name" name="name" placeholder="Наприклад, Олег" maxlength="24" required autocomplete="off">
+
+            <div class="field-label">Оберіть аватар</div>
+            <div class="avatar-picker">
+                {% for emoji, label in avatars %}
+                <label class="avatar-option{% if forloop.first %} is-selected{% endif %}" title="{{ label }}">
+                    <input type="radio" name="avatar" value="{{ emoji }}" {% if forloop.first %}checked{% endif %}>
+                    <span class="avatar-emoji">{{ emoji }}</span>
+                </label>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-big">Приєднатися</button>
+        </form>
+        {% else %}
+        <div class="player-phone-card">
+            <div class="player-identity">
+                <div class="player-avatar-big" id="player-avatar">{{ player.avatar }}</div>
+                <div class="player-name-big">{{ player.name }}</div>
+            </div>
+
+            <div class="status-pill status-waiting" id="join-status">Очікування</div>
+            <div id="join-winner" class="winner-banner winner-banner-phone" hidden></div>
+            <p id="join-waiting-text" class="join-hint">Очікуйте на старт гри. Ведучий скоро почне раунд!</p>
+            <div id="join-timer" class="join-timer"></div>
+
+            <div class="mic-box">
+                <div id="mic-visualizer" class="mic-visualizer"></div>
+                <div id="level-text">Гучність: 0</div>
+                <button id="mic-btn" class="btn btn-mic" type="button">Увімкнути мікрофон</button>
+                <p id="mic-status" class="join-hint">Увімкніть мікрофон, щоб кричати під час гри</p>
+            </div>
+        </div>
+        {% endif %}
+
+        <footer class="create-footer">
+            <a href="{% url 'games:index' %}" class="btn btn-back">Назад</a>
+        </footer>
+    </div>
+</body>
+</html>

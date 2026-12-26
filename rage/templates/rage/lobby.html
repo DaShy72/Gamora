@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamora | RAGE — Кімната {{ room.code }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'rage/js/lobby.js' %}" defer></script>
+</head>
+<body data-room-code="{{ room.code }}"
+      data-host-key="{{ host_key }}"
+      data-state-url="{% url 'rage:api_levels' room.code %}"
+      data-start-url="{% url 'rage:api_start_round' room.code %}"
+      data-race-url="{% url 'rage:race' room.code %}?key={{ host_key }}">
+    <div class="card lobby-card">
+        <header class="create-header">
+            <h1 class="pixel-title">RAGE</h1>
+            <p class="create-subtitle">Кімната <span class="code-inline">{{ room.code }}</span></p>
+        </header>
+
+        <section class="qr-grid">
+            <div class="qr-panel qr-panel-host">
+                <h2 class="qr-panel-title">Ведучий</h2>
+                <img src="{{ qr_host_url }}" alt="QR для ведучого" class="qr-img qr-panel-img">
+                <p class="qr-panel-hint">Ведучий сканує цей QR, щоб отримати адмін-панель на телефоні</p>
+            </div>
+            <div class="qr-panel qr-panel-players">
+                <h2 class="qr-panel-title">Гравці</h2>
+                <img src="{{ qr_player_url }}" alt="QR для гравців" class="qr-img qr-panel-img">
+                <p class="qr-panel-hint">Гравці сканують цей QR, обирають ім'я та аватар</p>
+            </div>
+        </section>
+
+        <div class="lobby-status-bar">
+            <span class="status-pill status-{{ room.status }}" id="lobby-status">Очікування</span>
+            <span class="players-count" id="lobby-count">Гравців: 0</span>
+        </div>
+
+        <h2 class="section-title lobby-section-title">Гравці в кімнаті</h2>
+        <div id="lobby-players" class="players-list lobby-players">
+            <p class="empty">Ще ніхто не приєднався</p>
+        </div>
+
+        <div id="lobby-winner" class="winner-banner" hidden></div>
+
+        <div class="create-actions lobby-actions">
+            <button id="start-round" class="btn btn-start" type="button">Почати гру</button>
+            <a href="{% url 'rage:race' room.code %}?key={{ host_key }}" class="btn btn-race">Гоночний екран</a>
+        </div>
+
+        <footer class="create-footer">
+            <a href="{% url 'games:index' %}" class="btn btn-back">До списку ігор</a>
+        </footer>
+    </div>
+</body>
+</html>

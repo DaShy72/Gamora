@@ -1,0 +1,1975 @@
+﻿:root {
+  --bg: #101044;
+  --card: #20206A;
+  --accent: #FFC928;
+  --secondary: #7149FF;
+  --text: #e0e0ff;
+  --font-title: 'Press Start 2P', cursive;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Базовые стили (mobile-first) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+.pixel-title {
+  font-family: var(--font-title);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+}
+
+/* Карточки — адаптивная ширина и отступы */
+.card {
+  background: var(--card);
+  border: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 10px auto;
+  box-shadow: 0 6px 0 var(--secondary);
+  max-width: 100%;
+  width: 100%;
+}
+
+/* Кнопки — не перекрывают друг друга, адаптивный размер */
+.btn {
+  font-family: var(--font-title);
+  background: var(--accent);
+  color: #101044;
+  border: none;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: 4px;
+  text-transform: uppercase;
+  margin: 8px auto;
+  display: inline-block;
+  width: auto;
+  min-width: 140px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.btn:hover {
+  background: var(--secondary);
+  color: #fff;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: inset 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Большая кнопка на всю ширину на маленьких экранах */
+.btn-big {
+  font-size: 1.1rem;
+  padding: 16px 24px;
+  width: 100%;
+  min-width: auto;
+  display: block;
+  margin: 12px auto;
+}
+
+.btn-back {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  width: 100%;
+  min-width: auto;
+  display: block;
+  margin: 12px auto;
+}
+
+.btn-back:hover {
+  background: var(--accent);
+  color: #101044;
+}
+
+.btn-mic {
+  background: #ff4444;
+  color: #fff;
+  font-size: 1rem;
+  padding: 16px 24px;
+  width: 100%;
+  min-width: auto;
+  display: block;
+  margin: 16px auto;
+}
+
+.btn-mic:active {
+  background: #cc0000;
+}
+
+.btn-race {
+  background: var(--secondary);
+  color: #fff;
+  width: 100%;
+  min-width: auto;
+  display: block;
+  margin: 8px auto;
+}
+
+.btn-start {
+  background: var(--accent);
+  color: #101044;
+  width: 100%;
+  min-width: auto;
+  display: block;
+  margin: 8px auto;
+}
+
+input[type="text"] {
+  font-family: var(--font-body);
+  padding: 10px;
+  margin: 10px 0;
+  width: 100%;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+
+/* QR-секция */
+.qr-section {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.code {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.qr-img {
+  width: 180px;
+  height: 180px;
+  border: 4px solid var(--accent);
+  margin: 12px auto;
+  background: #fff;
+  display: block;
+}
+
+.qr-hint {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Список игроков */
+.players-list {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-row {
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--secondary);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.player-row .player-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.player-name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.mic-status {
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.level {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.empty {
+  opacity: 0.6;
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+/* Блок управления — кнопки не перекрывают друг друга */
+.controls {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Гоночный экран */
+.race-container {
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+  padding: 0 8px;
+}
+
+.race-title {
+  margin-bottom: 16px;
+  font-size: 1.8rem;
+}
+
+.timer {
+  font-family: var(--font-title);
+  font-size: 2.5rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.racers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.racer {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.racer .name {
+  min-width: 120px;
+  max-width: 40%;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.bar-container {
+  flex: 1;
+  min-width: 200px;
+  height: 28px;
+  background: #0a0a2a;
+  border: 2px solid var(--secondary);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width 0.2s ease;
+}
+
+.racer .level {
+  min-width: 40px;
+  text-align: right;
+  font-family: var(--font-title);
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+/* Микрофон / визуализатор */
+.mic-box {
+  margin: 16px 0;
+  text-align: center;
+}
+
+.mic-visualizer {
+  width: 100%;
+  max-width: 300px;
+  height: 36px;
+  background: #0a0a2a;
+  border: 2px solid var(--secondary);
+  border-radius: 4px;
+  margin: 0 auto 8px;
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+#level-text {
+  font-family: var(--font-title);
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.waiting p {
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   АДАПТИВНОСТЬ
+   ========================= */
+
+/* Маленькие экраны (телефоны до 480px) — базовые стили уже適用,
+   но уточняем некоторые моменты */
+@media (max-width: 480px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    padding: 12px;
+    justify-content: flex-start;
+    min-height: auto;
+  }
+
+  .card {
+    padding: 16px;
+    margin: 8px 0;
+    border-width: 3px;
+    box-shadow: 0 4px 0 var(--secondary);
+  }
+
+  .pixel-title {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 0 var(--secondary);
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    margin: 8px auto;
+    min-width: 120px;
+  }
+
+  .btn-big {
+    padding: 14px 20px;
+    font-size: 1rem;
+  }
+
+  .qr-img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .code {
+    font-size: 1.2rem;
+  }
+
+  .player-row {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  .player-name {
+    font-size: 0.9rem;
+  }
+
+  .level {
+    font-size: 1rem;
+  }
+
+  .controls {
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .race-title {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+  }
+
+  .timer {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .racer {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+
+  .racer .name {
+    min-width: 100px;
+    max-width: 45%;
+    font-size: 0.9rem;
+  }
+
+  .bar-container {
+    height: 24px;
+    min-width: 150px;
+  }
+
+  .racer .level {
+    min-width: 35px;
+    font-size: 0.9rem;
+  }
+
+  .mic-visualizer {
+    height: 32px;
+    max-width: 100%;
+  }
+
+  #level-text {
+    font-size: 1rem;
+  }
+
+  input[type="text"] {
+    padding: 9px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Средние экраны (планшеты 481px – 1024px) */
+@media (min-width: 481px) and (max-width: 1024px) {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    padding: 20px;
+    justify-content: center;
+  }
+
+  .card {
+    max-width: 450px;
+    padding: 24px;
+    margin: 16px auto;
+  }
+
+  .pixel-title {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    padding: 12px 24px;
+    font-size: 1rem;
+    margin: 10px auto;
+    min-width: 150px;
+  }
+
+  .btn-big {
+    padding: 16px 28px;
+    font-size: 1.1rem;
+  }
+
+  .qr-img {
+    width: 200px;
+    height: 200px;
+  }
+
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 500px;
+  }
+
+  .controls .btn {
+    width: auto;
+    min-width: 160px;
+    margin: 0;
+  }
+
+  .race-container {
+    max-width: 700px;
+  }
+
+  .race-title {
+    font-size: 2rem;
+  }
+
+  .timer {
+    font-size: 2.5rem;
+  }
+
+  .racer .name {
+    min-width: 140px;
+    max-width: 35%;
+    font-size: 1rem;
+  }
+
+  .bar-container {
+    height: 30px;
+    min-width: 220px;
+  }
+
+  .racer .level {
+    font-size: 1.1rem;
+  }
+
+  .mic-visualizer {
+    height: 40px;
+    max-width: 350px;
+  }
+
+  #level-text {
+    font-size: 1.2rem;
+  }
+}
+
+/* Большие экраны (десктоп от 1025px) */
+@media (min-width: 1025px) {
+  body {
+    padding: 40px 20px;
+    justify-content: center;
+  }
+
+  .card {
+    max-width: 500px;
+    padding: 28px;
+    margin: 20px auto;
+  }
+
+  .pixel-title {
+    font-size: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    font-size: 1.05rem;
+    margin: 12px auto;
+    min-width: 160px;
+  }
+
+  .btn-big {
+    padding: 18px 36px;
+    font-size: 1.2rem;
+  }
+
+  .qr-img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    max-width: 600px;
+  }
+
+  .controls .btn {
+    width: auto;
+    min-width: 180px;
+    margin: 0;
+  }
+
+  .race-container {
+    max-width: 900px;
+  }
+
+  .race-title {
+    font-size: 2.5rem;
+  }
+
+  .timer {
+    font-size: 3rem;
+  }
+
+  .racer .name {
+    min-width: 160px;
+    max-width: 30%;
+    font-size: 1.1rem;
+  }
+
+  .bar-container {
+    height: 34px;
+    min-width: 250px;
+  }
+
+  .racer .level {
+    min-width: 50px;
+    font-size: 1.2rem;
+  }
+
+  .mic-visualizer {
+    height: 44px;
+    max-width: 400px;
+  }
+
+  #level-text {
+    font-size: 1.3rem;
+  }
+}
+
+/* Ориентация ландшафт на телефонах */
+@media (max-width: 768px) and (orientation: landscape) {
+  body {
+    padding: 12px;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .card {
+    max-width: 90%;
+    margin: 10px auto;
+  }
+
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .controls .btn {
+    width: auto;
+    min-width: 120px;
+    margin: 0;
+  }
+
+  .race-container {
+    max-width: 100%;
+  }
+
+  .racers {
+    gap: 10px;
+  }
+
+  .racer {
+    padding: 8px 12px;
+    flex-wrap: nowrap;
+  }
+
+  .racer .name {
+    min-width: 100px;
+    max-width: 30%;
+  }
+
+  .bar-container {
+    min-width: 180px;
+    height: 26px;
+  }
+
+  .racer .level {
+    min-width: 35px;
+    font-size: 0.85rem;
+  }
+}
+
+/* =========================
+   ЕКРАН ІГР (/games/)
+   ========================= */
+
+/* =========================
+   ЕКРАН СТВОРЕННЯ КІМНАТИ (/rage/create/)
+   ========================= */
+
+.create-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.create-subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--secondary);
+  margin-top: 10px;
+  opacity: 0.9;
+  display: block;
+}
+
+.create-intro {
+  margin-bottom: 28px;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.create-desc {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+  margin-bottom: 24px;
+  opacity: 0.95;
+  max-width: 100%;
+}
+
+.create-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--secondary);
+  border-radius: 6px;
+  padding: 12px 16px;
+  flex-wrap: wrap;
+}
+
+.step-num {
+  font-family: var(--font-title);
+  font-size: 1rem;
+  color: var(--accent);
+  min-width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.step-text {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.create-form {
+  margin-bottom: 28px;
+}
+
+.btn-create-big {
+  width: 100%;
+  padding: 18px 32px;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.btn-copy {
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  background: var(--secondary);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
+  white-space: nowrap;
+}
+
+.btn-copy:hover {
+  background: #5a3ad6;
+}
+
+.btn-copy:active {
+  transform: translateY(1px);
+}
+
+.room-created {
+  text-align: center;
+}
+
+.room-code-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  padding: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 4px solid var(--accent);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.code-label {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--secondary);
+}
+
+.code {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+  letter-spacing: 2px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.qr-section {
+  margin: 28px 0;
+}
+
+.qr-img {
+  width: 220px;
+  height: 220px;
+  border: 4px solid var(--accent);
+  margin: 0 auto 14px;
+  background: #fff;
+  display: block;
+}
+
+.qr-hint {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin: 0;
+}
+
+.player-instructions {
+  margin: 28px 0;
+  text-align: left;
+}
+
+.instruction-title {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.instruction-list {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  padding-left: 22px;
+  margin: 0;
+  display: block;
+  text-align: left;
+  max-width: 100%;
+}
+
+.instruction-list li {
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.create-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+.create-actions .btn {
+  width: 100%;
+  min-width: auto;
+  margin: 0;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: #101044;
+}
+
+.create-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 2px solid var(--secondary);
+  text-align: center;
+}
+
+/* Адаптив для екрана створення кімнати */
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .create-desc {
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+  }
+
+  .step {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .step-num {
+    font-size: 0.9rem;
+  }
+
+  .step-text {
+    font-size: 0.85rem;
+  }
+
+  .btn-create-big {
+    padding: 16px 24px;
+    font-size: 1.1rem;
+  }
+
+  .room-code-box {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .code-label {
+    font-size: 0.8rem;
+  }
+
+  .code {
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+  }
+
+  .btn-copy {
+    font-size: 0.65rem;
+    padding: 6px 10px;
+    margin-left: 0;
+  }
+
+  .qr-img {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 12px;
+  }
+
+  .instruction-list {
+    font-size: 0.9rem;
+    padding-left: 18px;
+  }
+
+  .instruction-list li {
+    margin-bottom: 8px;
+  }
+
+  .create-actions {
+    gap: 10px;
+    margin: 24px 0;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .create-card {
+    max-width: 640px;
+  }
+
+  .room-code-box {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: left;
+  }
+
+  .code-label {
+    font-size: 1rem;
+  }
+
+  .create-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .create-actions .btn {
+    width: auto;
+    min-width: 160px;
+    margin: 0;
+  }
+}
+
+@media (min-width: 1025px) {
+  .create-card {
+    max-width: 760px;
+  }
+
+  .create-header {
+    margin-bottom: 36px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .create-desc {
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+
+  .room-code-box {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+    padding: 28px 32px;
+    gap: 16px;
+  }
+
+  .code {
+    font-size: 2.5rem;
+  }
+
+  .create-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .create-actions .btn {
+    width: auto;
+    min-width: 180px;
+    margin: 0;
+  }
+}
+
+.page-header {
+  width: 100%;
+  max-width: 1000px;
+  margin-bottom: 24px;
+  padding: 0 8px;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.page-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+/* Сетка карточек — адаптивная, для сотен игр */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 1000px;
+  padding: 0 8px;
+  margin: 0 auto;
+}
+
+/* Карточка игры — только информация об игре */
+.game-card {
+  background: var(--card);
+  border: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 0;
+  box-shadow: 0 6px 0 var(--secondary);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+}
+
+.game-card-inner {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.game-title {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+  margin: 0;
+  text-align: center;
+}
+
+.game-description {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text);
+  margin: 0;
+  line-height: 1.5;
+  flex-grow: 1;
+}
+
+.btn-game {
+  width: 100%;
+  min-width: auto;
+  margin-top: auto;
+}
+
+/* Пустое состояние */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 1.1rem;
+  opacity: 0.7;
+}
+
+/* Кнопка назад на странице игр */
+.btn-small {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  min-width: 100px;
+  align-self: flex-start;
+}
+
+/* Подвал страницы игр */
+.page-footer {
+  width: 100%;
+  max-width: 1000px;
+  margin-top: 32px;
+  padding: 0 8px;
+  text-align: center;
+}
+
+/* Адаптив для экрана игр */
+@media (max-width: 480px) {
+  .page-title {
+    font-size: 1.6rem;
+  }
+
+  .page-subtitle {
+    font-size: 0.85rem;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .game-card-inner {
+    padding: 16px;
+    gap: 10px;
+  }
+
+  .game-title {
+    font-size: 1.2rem;
+  }
+
+  .game-description {
+    font-size: 0.9rem;
+  }
+
+  .btn-game {
+    padding: 14px 20px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .games-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .page-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (min-width: 1025px) {
+  .games-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .page-title {
+    font-size: 2.8rem;
+  }
+
+  .game-card-inner {
+    padding: 24px;
+  }
+}
+
+/* =========================
+   ЛОБІ, АДМІН-ПАНЕЛЬ, ГРАВЕЦЬ, ГОНКА
+   ========================= */
+
+[hidden] {
+  display: none !important;
+}
+
+.code-inline {
+  font-family: var(--font-title);
+  font-size: 0.95em;
+  color: var(--accent);
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.status-pill {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 0.65rem;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 2px solid currentColor;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.status-pill.status-waiting {
+  color: var(--accent);
+}
+
+.status-pill.status-active {
+  color: #6dffb0;
+}
+
+.status-pill.status-finished {
+  color: #ff8aa8;
+}
+
+.players-count {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text);
+  opacity: 0.9;
+}
+
+.winner-banner {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 3px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(255, 201, 40, 0.12);
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-align: center;
+  color: var(--accent);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Лобі комп'ютера */
+.lobby-card {
+  max-width: 100%;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 20px 0 24px;
+  width: 100%;
+}
+
+.qr-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 18px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 3px solid var(--secondary);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.qr-panel-host {
+  border-color: var(--secondary);
+}
+
+.qr-panel-players {
+  border-color: var(--accent);
+}
+
+.qr-panel-title {
+  font-family: var(--font-title);
+  font-size: 0.95rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.qr-panel-hint {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.9;
+  margin: 0;
+  max-width: 280px;
+}
+
+.qr-panel .qr-img {
+  margin: 0 auto;
+  width: 190px;
+  height: 190px;
+}
+
+.lobby-status-bar,
+.host-status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0 8px;
+}
+
+.lobby-section-title {
+  margin-top: 18px;
+  font-size: 1.05rem;
+}
+
+.lobby-players,
+.host-players {
+  margin-top: 8px;
+}
+
+.lobby-players .player-row,
+.host-players .player-row {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  width: 100%;
+  padding: 8px 12px;
+}
+
+.player-avatar {
+  font-size: 1.6rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 34px;
+  text-align: center;
+}
+
+.lobby-players .player-name,
+.host-players .player-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+}
+
+.lobby-players .level,
+.host-players .level {
+  min-width: 42px;
+  text-align: right;
+  font-size: 1rem;
+}
+
+.host-players .mic-status {
+  flex-basis: 100%;
+  order: 5;
+  padding-left: 44px;
+  font-size: 0.75rem;
+  color: #ff8aa8;
+}
+
+.host-players .mic-status.mic-alive {
+  color: #6dffb0;
+}
+
+.lobby-actions {
+  margin-top: 24px;
+}
+
+/* Адмін-панель ведучого */
+.host-card {
+  max-width: 100%;
+}
+
+.admin-badge {
+  display: inline-block;
+  font-family: var(--font-title);
+  font-size: 0.6rem;
+  color: #101044;
+  background: var(--accent);
+  padding: 6px 10px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.host-main-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+  align-items: stretch;
+}
+
+.host-main-actions .btn {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.host-qr-section {
+  text-align: center;
+  margin: 20px 0;
+  padding: 16px 12px;
+  border: 2px dashed var(--secondary);
+  border-radius: 8px;
+}
+
+.host-qr-section .section-title {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.qr-img-compact {
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 10px;
+}
+
+/* Сторінка гравця */
+.field-label {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin: 14px 0 6px;
+  color: var(--text);
+}
+
+.join-form input[type="text"] {
+  margin-top: 0;
+}
+
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 8px 0 20px;
+}
+
+.avatar-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid var(--secondary);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.avatar-option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+
+.avatar-emoji {
+  font-size: 1.8rem;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.avatar-option.is-selected,
+.avatar-option:has(input:checked) {
+  border-color: var(--accent);
+  background: rgba(255, 201, 40, 0.18);
+  box-shadow: 0 0 0 2px rgba(255, 201, 40, 0.35);
+  transform: translateY(-2px);
+}
+
+.avatar-option:focus-within {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.player-phone-card {
+  text-align: center;
+}
+
+.player-identity {
+  text-align: center;
+  margin: 18px 0 12px;
+}
+
+.player-avatar-big {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.4rem;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(113, 73, 255, 0.35);
+}
+
+.player-name-big {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+  overflow-wrap: anywhere;
+}
+
+.player-phone-card .status-pill {
+  margin: 8px auto 4px;
+}
+
+.join-hint {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  opacity: 0.85;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.join-timer {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: var(--accent);
+  margin: 10px 0;
+  min-height: 1.2em;
+}
+
+.join-timer:empty {
+  display: none;
+}
+
+.winner-banner-phone {
+  font-size: 0.95rem;
+}
+
+.btn-mic.btn-mic-active {
+  background: #cc0000;
+}
+
+.player-phone-card .mic-box {
+  margin-top: 18px;
+}
+
+/* Гоночний екран */
+.race-topbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.race-topbar .race-title {
+  margin-bottom: 0;
+}
+
+.race-room-code {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.race-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.race-controls .race-btn {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: 0.7rem;
+}
+
+.race-empty {
+  margin-top: 20px;
+}
+
+.timer {
+  min-height: 1.2em;
+}
+
+.race-container .racer {
+  max-width: 100%;
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.racer .racer-avatar {
+  font-size: 1.7rem;
+  line-height: 1;
+  flex-shrink: 0;
+  width: 2.2rem;
+  text-align: center;
+}
+
+.racer.racer-offline {
+  opacity: 0.72;
+}
+
+.racer.racer-leader {
+  border-color: var(--accent);
+  box-shadow: 0 0 18px rgba(255, 201, 40, 0.5);
+  background: rgba(255, 201, 40, 0.12);
+}
+
+@keyframes racerEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+    box-shadow: 0 0 0 0 rgba(255, 201, 40, 0.9);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 0 18px 6px rgba(255, 201, 40, 0.65);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 201, 40, 0);
+  }
+}
+
+.racer-new {
+  animation: racerEnter 0.9s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  border-color: var(--accent);
+  background: rgba(255, 201, 40, 0.14);
+}
+
+.racer-new::after {
+  content: 'NEW!';
+  position: absolute;
+  top: -9px;
+  right: 10px;
+  font-family: var(--font-title);
+  font-size: 0.5rem;
+  background: var(--accent);
+  color: #101044;
+  padding: 3px 6px;
+  border-radius: 3px;
+  animation: badgePulse 0.7s ease-in-out infinite alternate;
+}
+
+@keyframes badgePulse {
+  from { transform: scale(0.95); }
+  to { transform: scale(1.08); }
+}
+
+/* Оверлей переможця */
+.winner-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(16, 16, 68, 0.86);
+  backdrop-filter: blur(4px);
+  overflow-y: auto;
+  animation: overlayIn 0.3s ease both;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.winner-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card);
+  border: 4px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 8px 0 var(--secondary), 0 0 40px rgba(255, 201, 40, 0.35);
+  padding: 26px 20px;
+  text-align: center;
+  animation: winnerPop 0.5s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+
+@keyframes winnerPop {
+  from {
+    transform: scale(0.7) translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.winner-crown {
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 8px;
+  animation: crownFloat 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes crownFloat {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-8px) rotate(4deg); }
+}
+
+.winner-title {
+  font-family: var(--font-title);
+  font-size: 1.1rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--secondary);
+  margin-bottom: 14px;
+}
+
+.winner-avatar {
+  font-size: 3.4rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.winner-name {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  color: #fff;
+  overflow-wrap: anywhere;
+  margin-bottom: 10px;
+}
+
+.winner-level {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  opacity: 0.9;
+  margin-bottom: 18px;
+}
+
+.winner-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.winner-actions .btn {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.results-card {
+  text-align: center;
+}
+
+.results-card .winner-actions {
+  margin-top: 16px;
+}
+
+/* Адаптив нових екранів */
+@media (max-width: 480px) {
+  .qr-panel .qr-img {
+    width: 160px;
+    height: 160px;
+  }
+
+  .avatar-picker {
+    gap: 8px;
+  }
+
+  .avatar-option {
+    height: 50px;
+  }
+
+  .avatar-emoji {
+    font-size: 1.55rem;
+  }
+
+  .player-avatar-big {
+    width: 78px;
+    height: 78px;
+    font-size: 2.8rem;
+  }
+
+  .racer .racer-avatar {
+    font-size: 1.4rem;
+    width: 1.9rem;
+  }
+
+  .racer .name {
+    flex: 1;
+    min-width: 0;
+    max-width: 55%;
+  }
+
+  .racer .bar-container {
+    order: 5;
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .racer .level {
+    min-width: 32px;
+  }
+
+  .race-controls .race-btn {
+    font-size: 0.65rem;
+    padding: 9px 12px;
+  }
+
+  .winner-card {
+    padding: 20px 14px;
+  }
+
+  .winner-name {
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .lobby-card {
+    max-width: 640px;
+  }
+
+  .host-card {
+    max-width: 540px;
+  }
+
+  .host-main-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .host-main-actions .btn {
+    width: auto;
+    min-width: 160px;
+    flex: 1 1 160px;
+  }
+}
+
+@media (min-width: 768px) {
+  .qr-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .race-topbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+
+  .race-controls {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1025px) {
+  .lobby-card {
+    max-width: 860px;
+  }
+
+  .host-card {
+    max-width: 560px;
+  }
+
+  .host-main-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .host-main-actions .btn {
+    width: auto;
+    min-width: 180px;
+    flex: 1 1 180px;
+  }
+
+  .winner-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .winner-actions .btn {
+    width: auto;
+    min-width: 170px;
+  }
+}
+
+.racer-enter {
+  animation: racerEnter 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
